@@ -1,0 +1,10 @@
+# 大文件不进 git（走 GitHub Release）
+/release/
+
+# 依赖与临时
+node_modules/
+.pnpm-store/
+*.bak
+*.bak-*
+*.tmp
+.DS_Store

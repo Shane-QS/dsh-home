@@ -1,0 +1,35 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: desktop-shell
+  name: dsh-plugin-desktop
+  config:
+    mode: compatibility
+    macosMaterial: transparent
+    windowsMaterial: off
+    openBrowser: false
+    networkExposure: loopback
+- id: desktop-notifications
+  name: dsh-plugin-desktop/notifications
+  config:
+    enabled: true
+    notifyOnTurnCompletion: true
+    notifyOnTurnFailure: true
+    notifyOnJobCompletion: true
+    notifyOnJobFailure: true
+    notifyOnScheduleCompletion: true
+    notifyOnScheduleFailure: true
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high
+
+# paths-adapter reload
+
+# ego: 显式给出布尔值，避免上游把包装对象传给 schema 校验（2026-11-15）
+- id: ego-browser
+  name: dsh-ego-browser
+  config:
+    tuiAutoOpenPanel: false

@@ -1,0 +1,5 @@
+{
+  "meta": {
+    "description": "Cross-session task delegation for DeepSeek Harness 0.2.x, with 10 tools, an approval bridge, child-session permission clamping, and base62 session aliases."
+  }
+}

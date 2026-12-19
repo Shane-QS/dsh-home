@@ -1,0 +1,36 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@momasiku/dsh-pilot": "link:../plugins/@momasiku/dsh-pilot",
+    "@tt-a1i/archify-dsh": "link:../plugins/@tt-a1i/archify-dsh",
+    "dsh-better-sidebar": "link:../plugins/dsh-better-sidebar",
+    "dsh-cross-session-approval": "link:../plugins/dsh-cross-session-approval",
+    "dsh-ego-browser": "link:../plugins/dsh-ego-browser",
+    "dsh-host-paths-adapter": "link:../plugins/dsh-host-paths-adapter",
+    "dsh-ops": "link:../plugins/dsh-ops",
+    "dsh-purge": "link:../plugins/dsh-purge",
+    "dsh-session-prune": "link:../plugins/dsh-session-prune",
+    "dsh-usage-hud": "link:../plugins/dsh-usage-hud",
+    "dsh-vision-router": "link:../plugins/dsh-vision-router"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dsh-purge",
+        "dsh-session-prune",
+        "dsh-usage-hud",
+        "dsh-vision-router",
+        "dsh-host-paths-adapter",
+        "dsh-ego-browser",
+        "dsh-better-sidebar",
+        "dsh-ops",
+        "@momasiku/dsh-pilot",
+        "@tt-a1i/archify-dsh",
+        "dsh-cross-session-approval"
+      ]
+    }
+  }
+}

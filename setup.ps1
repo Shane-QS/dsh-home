@@ -1,0 +1,91 @@
+# dsh-home setup.ps1 — 恢复 DSH desktop profile（第 3–4 步）
+# 用法：  pwsh -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
+# 可选参数： -DshHome "D:\Deepseek_Harness\.dsh"  -InstallDir "D:\Deepseek_Harness\DSH Desktop"
+
+param(
+    [string]$Repo = $PSScriptRoot,
+    [string]$DshHome = "D:\Deepseek_Harness\.dsh",
+    [string]$InstallDir = "D:\Deepseek_Harness\DSH Desktop",
+    [switch]$SkipPnpm
+)
+
+$ErrorActionPreference = "Stop"
+function Say($m) { Write-Host "[setup] $m" }
+
+Say "repo = $Repo"
+Say "DSH_HOME = $DshHome"
+Say "DSH Desktop = $InstallDir"
+
+# --- 0. 检查 DSH Desktop 装了没有 ---
+$pnpmCjs = Join-Path $InstallDir "resources\app\node_modules\pnpm\bin\pnpm.cjs"
+if (-not (Test-Path $InstallDir)) {
+    Say "!! 没找到 $InstallDir —— 请先运行 release\DSH-Desktop-2.0.17-x64-Setup.exe 装到这里"
+}
+
+# --- 1. 建 ~/.dsh 的目录链接（如果还没建） ---
+$link = Join-Path $env:USERPROFILE ".dsh"
+if (-not (Test-Path $link)) {
+    if (-not (Test-Path $DshHome)) { New-Item -ItemType Directory -Force $DshHome | Out-Null }
+    New-Item -ItemType Junction -Path $link -Target $DshHome | Out-Null
+    Say "建了目录链接 $link -> $DshHome"
+} else {
+    Say "$link 已存在（跳过建链接）"
+}
+New-Item -ItemType Directory -Force (Join-Path $DshHome "workspace\default-workspace") | Out-Null
+
+# --- 2. 拷贝 profile 配置 ---
+$prof = Join-Path $DshHome "profiles\desktop"
+New-Item -ItemType Directory -Force $prof | Out-Null
+$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+Get-ChildItem $prof -File -ErrorAction SilentlyContinue | Where-Object {
+    $_.Name -in @("package.json","pnpm-lock.yaml","cordis.patch.yml","cordis.yml","pnpm-workspace.yaml")
+} | ForEach-Object { Copy-Item $_.FullName "$($_.FullName).bak-$stamp"; Say "备份 $($_.Name) -> .bak-$stamp" }
+
+foreach ($f in @("package.json","pnpm-lock.yaml","cordis.patch.yml","cordis.yml","pnpm-workspace.yaml")) {
+    $src = Join-Path $Repo "profile\$f"
+    if (Test-Path $src) { Copy-Item $src (Join-Path $prof $f) -Force; Say "拷入 $f" }
+    else { Say "!! 缺文件 $src" }
+}
+
+# --- 2.5 dsh-purge 是 zip（Defender 会删散文件）→ 解压到 plugins\dsh-purge ---
+$purgeDir = Join-Path $Repo "plugins\dsh-purge"
+$purgeZip = Join-Path $Repo "plugins\dsh-purge-1.1.71-source.zip"
+if (-not (Test-Path $purgeDir) -and (Test-Path $purgeZip)) {
+    $tmp = Join-Path $env:TEMP ("dsh-purge-" + [guid]::NewGuid().ToString("N"))
+    Expand-Archive $purgeZip $tmp -Force
+    Move-Item (Join-Path $tmp "dsh-purge-1.1.71") $purgeDir
+    Remove-Item $tmp -Recurse -Force
+    Say "解压 dsh-purge -> plugins\dsh-purge"
+}
+
+# --- 3. pnpm install --frozen-lockfile ---
+if (-not $SkipPnpm) {
+    if (Test-Path $pnpmCjs) {
+        Say "pnpm install（按锁文件）…"
+        $node = "node"
+        Push-Location $prof
+        try { & $node $pnpmCjs install --frozen-lockfile } finally { Pop-Location }
+        if ($LASTEXITCODE -ne 0) { throw "pnpm install 失败（exit $LASTEXITCODE）" }
+    } else {
+        Say "!! 找不到 $pnpmCjs —— 自己跑： cd $prof; node <...>/pnpm.cjs install --frozen-lockfile"
+    }
+}
+
+# --- 4. presets / skills / AGENTS.md ---
+$presets = Join-Path $DshHome ".agent-presets"
+New-Item -ItemType Directory -Force $presets | Out-Null
+if (Test-Path (Join-Path $Repo "agent-presets\redteam")) {
+    Copy-Item (Join-Path $Repo "agent-presets\redteam") (Join-Path $presets "redteam") -Recurse -Force
+    Say "拷入红队模式"
+}
+if (Test-Path (Join-Path $Repo "skills")) {
+    New-Item -ItemType Directory -Force (Join-Path $DshHome "skills") | Out-Null
+    Copy-Item (Join-Path $Repo "skills\*") (Join-Path $DshHome "skills\") -Recurse -Force
+    Say "拷入 skills"
+}
+if (Test-Path (Join-Path $DshHome "AGENTS.md")) {
+    Copy-Item (Join-Path $DshHome "AGENTS.md") (Join-Path $DshHome "AGENTS.md.bak-$stamp") -Force
+}
+if (Test-Path (Join-Path $Repo "AGENTS.md")) { Copy-Item (Join-Path $Repo "AGENTS.md") (Join-Path $DshHome "AGENTS.md") -Force; Say "拷入 AGENTS.md" }
+
+Say "完成。下一步：启动 DSH Desktop → 设置→插件 应看到 11 个已安装插件。"
