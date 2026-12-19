@@ -17,6 +17,7 @@
 | `agent-presets/redteam/` | 「红队」自定义模式 |
 | `skills/` | 3 个技能（grill-me、grilling、pb-brain） |
 | `AGENTS.md` | 全局规则（可改） |
+| `PROMPT.md` | 给豆包的一句话（直接复制发它） |
 | `antigravity/` | Antigravity 汉化 / 搬回 D 盘 / 走代理启动 的 3 个 cmd |
 | `release/` | 大文件（**不进 git**，去 GitHub Release 下载）：DSH Desktop 安装包、Antigravity 汉化包、v2rayN 无节点包 |
 
@@ -72,6 +73,7 @@ D:\
 
 ### 0. 前提
 
+- ⚠️ **先把 Windows Defender 白名单加上**（管理员 PowerShell）：`Add-MpPreference -ExclusionPath "D:\Apps"` 和 `Add-MpPreference -ExclusionPath "D:\dsh-home"` —— 不然破甲的 2 个文件会被删（详见文末）
 - 已经装好 **v2rayN**，网络通（梯子能上 GitHub / npm）
 - 已经把本仓库弄到本地，比如 `D:\dsh-home`：
   ```
@@ -188,7 +190,7 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Apps\AI\Deepseek_Harness\.dsh\AGENTS.md" -Fo
 **所以：装之前先加白名单（管理员 PowerShell）——先加，再解压！**
 
 ```powershell
-Add-MpPreference -ExclusionPath "D:\Apps\AI\Deepseek_Harness"
+Add-MpPreference -ExclusionPath "D:\Apps"
 Add-MpPreference -ExclusionPath "D:\dsh-home"
 ```
 
