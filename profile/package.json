@@ -2,17 +2,17 @@
   "name": "dsh-profile-desktop",
   "private": true,
   "dependencies": {
-    "@momasiku/dsh-pilot": "link:../plugins/@momasiku/dsh-pilot",
-    "@tt-a1i/archify-dsh": "link:../plugins/@tt-a1i/archify-dsh",
-    "dsh-better-sidebar": "link:../plugins/dsh-better-sidebar",
-    "dsh-cross-session-approval": "link:../plugins/dsh-cross-session-approval",
-    "dsh-ego-browser": "link:../plugins/dsh-ego-browser",
+    "@momasiku/dsh-pilot": "0.7.2",
+    "@tt-a1i/archify-dsh": "1.2.0",
+    "dsh-better-sidebar": "0.24.1",
+    "dsh-cross-session-approval": "0.3.12",
+    "dsh-ego-browser": "0.9.14",
     "dsh-host-paths-adapter": "link:../plugins/dsh-host-paths-adapter",
-    "dsh-ops": "link:../plugins/dsh-ops",
-    "dsh-purge": "link:../plugins/dsh-purge",
+    "dsh-ops": "0.4.4",
+    "dsh-purge": "https://codeload.github.com/ZXEB/dsh-purge/tar.gz/719a741ddda2b888920a1586dea9eb396af3ea1b",
     "dsh-session-prune": "link:../plugins/dsh-session-prune",
     "dsh-usage-hud": "link:../plugins/dsh-usage-hud",
-    "dsh-vision-router": "link:../plugins/dsh-vision-router"
+    "dsh-vision-router": "3.1.5"
   },
   "dsh": {
     "profile": {

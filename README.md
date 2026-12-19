@@ -63,7 +63,7 @@ D:\
 - 已经装好 **v2rayN**，网络通（梯子能上 GitHub / npm）
 - 已经把本仓库弄到本地，比如 `D:\dsh-home`：
   ```
-  git clone https://github.com/<OWNER>/dsh-home.git D:\dsh-home
+  git clone https://github.com/Shane-QS/dsh-home.git D:\dsh-home
   ```
 - 把 Release 里的附件下载到 `D:\dsh-home\release\`：
   - `DSH-Desktop-2.0.17-x64-Setup.exe`
@@ -92,9 +92,13 @@ cmd /c mklink /J "%USERPROFILE%\.dsh" "D:\Deepseek_Harness\.dsh"
 
 ### 3. 恢复 profile —— 直接跑 `setup.ps1` 最省事
 
+> ⚠️ 这一步要用 `node`（pnpm 靠它跑）—— 如果还没装 Node.js，先做第 5 步里的 Node.js。
+
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
 ```
+
+（装了 PowerShell 7 的话 `pwsh` 也行）
 
 它会把下面这些全做完（手工版见下）：
 
@@ -137,6 +141,8 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 | **微信** | 官网（默认位置即可） |
 
 ### 6. 登录（**要人做**）
+> 第一次打开 DSH Desktop 后：选/加工作区 `D:\Deepseek_Harness\workspace\default-workspace`；模型账号（DeepSeek API key 等）要自己登录/填 —— 这些是私有的，不在仓库里。
+
 
 - Claude Code：首次 `claude` 登录
 - Codex：首次 `codex` 登录

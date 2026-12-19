@@ -1,4 +1,4 @@
-# dsh-home setup.ps1 — 恢复 DSH desktop profile（第 3–4 步）
+﻿# dsh-home setup.ps1 — 恢复 DSH desktop profile（第 3–4 步）
 # 用法：  pwsh -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
 # 可选参数： -DshHome "D:\Deepseek_Harness\.dsh"  -InstallDir "D:\Deepseek_Harness\DSH Desktop"
 
@@ -54,15 +54,16 @@ if (Test-Path (Join-Path $Repo "plugins")) {
     Copy-Item (Join-Path $Repo "plugins\*") $pluginsDst -Recurse -Force
     Say "拷入 plugins -> $pluginsDst"
 }
-# dsh-purge 是 zip（Defender 会删散文件）→ 解压成 plugins\dsh-purge
+# --- 2.5 dsh-purge 是 zip（Defender 会删散文件）→ 直接解到白名单内的目标目录 ---
 $purgeDir = Join-Path $pluginsDst "dsh-purge"
 $purgeZip = Join-Path $pluginsDst "dsh-purge-1.1.71-source.zip"
-if (-not (Test-Path $purgeDir) -and (Test-Path $purgeZip)) {
-    $tmp = Join-Path $env:TEMP ("dsh-purge-" + [guid]::NewGuid().ToString("N"))
-    Expand-Archive $purgeZip $tmp -Force
-    Move-Item (Join-Path $tmp "dsh-purge-1.1.71") $purgeDir
-    Remove-Item $tmp -Recurse -Force
-    Say "解压 dsh-purge -> $purgeDir"
+$purgeOk = Test-Path (Join-Path $purgeDir "scripts\redteam-setup.sh")
+if (-not $purgeOk -and (Test-Path $purgeZip)) {
+    if (Test-Path $purgeDir) { Remove-Item $purgeDir -Recurse -Force }
+    Expand-Archive $purgeZip $pluginsDst -Force
+    Rename-Item (Join-Path $pluginsDst "dsh-purge-1.1.71") $purgeDir
+    if (Test-Path (Join-Path $purgeDir "scripts\redteam-setup.sh")) { Say "解压 dsh-purge OK" }
+    else { Say "!! dsh-purge 解压后缺 redteam-setup.sh —— 大概 Defender 又删了：先加白名单（README 里）再重跑" }
 }
 # --- 3. pnpm install --frozen-lockfile ---
 if (-not $SkipPnpm) {
@@ -75,6 +76,22 @@ if (-not $SkipPnpm) {
     } else {
         Say "!! 找不到 $pnpmCjs —— 自己跑： cd $prof; node <...>/pnpm.cjs install --frozen-lockfile"
     }
+}
+
+# --- 3.5 用仓库副本覆盖 node_modules 里的 11 个插件（让我们的改动生效：中文 locale 等）---
+$nm = Join-Path $prof "node_modules"
+$names = @("@momasiku/dsh-pilot","@tt-a1i/archify-dsh","dsh-better-sidebar","dsh-cross-session-approval","dsh-ego-browser","dsh-host-paths-adapter","dsh-ops","dsh-purge","dsh-session-prune","dsh-usage-hud","dsh-vision-router")
+if (Test-Path $nm) {
+    foreach ($n in $names) {
+        $src2 = Join-Path $pluginsDst ($n -replace "/", "\")
+        $dst2 = Join-Path $nm ($n -replace "/", "\")
+        if (Test-Path $src2) {
+            if (Test-Path $dst2) { Remove-Item $dst2 -Recurse -Force }
+            New-Item -ItemType Directory -Force (Split-Path $dst2 -Parent) | Out-Null
+            Copy-Item $src2 $dst2 -Recurse -Force
+        }
+    }
+    Say "覆盖 11 个插件（含改动）"
 }
 
 # --- 4. presets / skills / AGENTS.md ---
