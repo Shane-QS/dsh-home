@@ -147,7 +147,7 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Apps\AI\Deepseek_Harness\.dsh\AGENTS.md" -Fo
 | **7-Zip** | 7-zip.org，装到 `D:\Apps\Tools\7-Zip` |
 | **Claude Code** | 先 `npm config set prefix D:\Apps\Dev\npm-global`，把 `D:\Apps\Dev\npm-global` 加进 PATH；然后 `npm i -g @anthropic-ai/claude-code`（最新版） |
 | **Codex** | `npm i -g @openai/codex`（同上，装到 npm-global）+ 桌面端（官网） |
-| **Antigravity** 桌面端 | 官网安装包 → 装完解压 `antigravity-zh.zip` → 跑 `Antigravity更新后搬回D盘.cmd`（搬到 `D:\Apps\AI\Antigravity`）→ 用 `启动Antigravity走代理.cmd` 启动 |
+| **Antigravity** 桌面端 | 官网安装包 → 把 `antigravity-zh.zip` 解压到 `D:\Apps\AI\antigravity-zh\` → 跑仓库里的 `dsh-home\antigravity\Antigravity更新后搬回D盘.cmd`（搬到 `D:\Apps\AI\Antigravity`）→ 用 `dsh-home\antigravity\启动Antigravity走代理.cmd` 启动 |
 | **Antigravity CLI** | 官方安装方式（见 antigravity.google） |
 | **v2rayN** | 解压到 `D:\Apps\Network\v2rayN`（微信那份 zip 解开到桌面后挪过去） |
 | **Trae** | 官网，装到 `D:\Apps\AI\Trae` |

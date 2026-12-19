@@ -5,7 +5,7 @@ title Antigravity 更新后搬回 D 盘
 
 set "SRC=%LOCALAPPDATA%\Programs\antigravity"
 set "DST=D:\Apps\AI\Antigravity"
-set "PACK=D:\Tools\ag-zh\pkg\antigravity汉化包"
+set "PACK=D:\Apps\AI\antigravity-zh\pkg\antigravity汉化包"
 
 echo ============================================
 echo   Antigravity 更新后搬回 D 盘
