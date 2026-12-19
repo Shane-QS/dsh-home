@@ -48,6 +48,7 @@
 - 把 Release 里的附件下载到 `D:\dsh-home\release\`：
   - `DSH-Desktop-2.0.17-x64-Setup.exe`
   - `antigravity-zh.zip`（Antigravity 汉化包）
+  - `v2rayN-no-nodes.zip`（无节点梯子；有微信那份就不用下）
 
 ### 1. 装 DSH Desktop 2.0.17
 
