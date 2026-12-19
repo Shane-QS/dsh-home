@@ -85,6 +85,8 @@ node "D:\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm\bin\pnpm.c
 
 > 如果 `D:\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm` 不存在，找 `pnpm.cjs` 在哪，或者先 `npm i -g pnpm`。
 
+> ⚠️ 插件必须放在 `<DSH_HOME>\profiles\plugins\`（因为 profile 的 package.json 里写的是 `link:../plugins/xxx`）。`setup.ps1` 会自动做：拷 plugins → 解压 dsh-purge zip → pnpm install。
+
 ### 4. 其余 DSH 配置
 
 ```powershell

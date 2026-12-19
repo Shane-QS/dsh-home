@@ -47,17 +47,23 @@ foreach ($f in @("package.json","pnpm-lock.yaml","cordis.patch.yml","cordis.yml"
     else { Say "!! 缺文件 $src" }
 }
 
-# --- 2.5 dsh-purge 是 zip（Defender 会删散文件）→ 解压到 plugins\dsh-purge ---
-$purgeDir = Join-Path $Repo "plugins\dsh-purge"
-$purgeZip = Join-Path $Repo "plugins\dsh-purge-1.1.71-source.zip"
+# --- 2.5 插件搬到 $DshHome\profiles\plugins（profile 里写的是 link:../plugins/...）---
+$pluginsDst = Join-Path $DshHome "profiles\plugins"
+New-Item -ItemType Directory -Force $pluginsDst | Out-Null
+if (Test-Path (Join-Path $Repo "plugins")) {
+    Copy-Item (Join-Path $Repo "plugins\*") $pluginsDst -Recurse -Force
+    Say "拷入 plugins -> $pluginsDst"
+}
+# dsh-purge 是 zip（Defender 会删散文件）→ 解压成 plugins\dsh-purge
+$purgeDir = Join-Path $pluginsDst "dsh-purge"
+$purgeZip = Join-Path $pluginsDst "dsh-purge-1.1.71-source.zip"
 if (-not (Test-Path $purgeDir) -and (Test-Path $purgeZip)) {
     $tmp = Join-Path $env:TEMP ("dsh-purge-" + [guid]::NewGuid().ToString("N"))
     Expand-Archive $purgeZip $tmp -Force
     Move-Item (Join-Path $tmp "dsh-purge-1.1.71") $purgeDir
     Remove-Item $tmp -Recurse -Force
-    Say "解压 dsh-purge -> plugins\dsh-purge"
+    Say "解压 dsh-purge -> $purgeDir"
 }
-
 # --- 3. pnpm install --frozen-lockfile ---
 if (-not $SkipPnpm) {
     if (Test-Path $pnpmCjs) {
