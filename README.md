@@ -129,3 +129,23 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 `%USERPROFILE%\.dsh\.credentials.yaml`、`.env`、`sessions/`、`attachments/`、`storages/`、`agents-anywhere` token、`redteam/engagements`、`redteam/knowledge.db`、梯子节点/订阅、各类 API key。
 
 （`release/` 目录是本地暂存，`.gitignore` 已忽略它。）
+
+---
+
+## ⚠️ Windows Defender（新电脑必看）
+
+破甲（dsh-purge）里有 2 个文件会被 Windows Defender 直接删掉：
+
+- `scripts/redteam-setup.sh`
+- `skills/redteam/unauth-exploit.md`
+
+**所以：装之前先加白名单（管理员 PowerShell）——先加，再解压！**
+
+```powershell
+Add-MpPreference -ExclusionPath "D:\Deepseek_Harness"
+Add-MpPreference -ExclusionPath "D:\dsh-home"
+```
+
+或：Windows 安全中心 → 病毒和威胁防护 → 排除项 → 添加文件夹。
+
+手慢的话文件会被删没（删了就找不到了）——所以先把白名单加好，再跑 `setup.ps1` 解压 dsh-purge。
