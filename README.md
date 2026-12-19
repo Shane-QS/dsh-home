@@ -70,7 +70,13 @@ New-Item -ItemType Directory -Force D:\Deepseek_Harness\workspace\default-worksp
 cmd /c mklink /J "%USERPROFILE%\.dsh" "D:\Deepseek_Harness\.dsh"
 ```
 
-### 3. 恢复 profile（或者直接跑 `setup.ps1` 做 3–4）
+### 3. 恢复 profile —— 直接跑 `setup.ps1` 最省事
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
+```
+
+它会把下面这些全做完（手工版见下）：
 
 ```powershell
 # 把配置拷进 desktop profile
