@@ -1,11 +1,11 @@
 ﻿# dsh-home setup.ps1 — 恢复 DSH desktop profile（第 3–4 步）
 # 用法：  pwsh -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
-# 可选参数： -DshHome "D:\Deepseek_Harness\.dsh"  -InstallDir "D:\Deepseek_Harness\DSH Desktop"
+# 可选参数： -DshHome "D:\Apps\AI\Deepseek_Harness\.dsh"  -InstallDir "D:\Apps\AI\Deepseek_Harness\DSH Desktop"
 
 param(
     [string]$Repo = $PSScriptRoot,
-    [string]$DshHome = "D:\Deepseek_Harness\.dsh",
-    [string]$InstallDir = "D:\Deepseek_Harness\DSH Desktop",
+    [string]$DshHome = "D:\Apps\AI\Deepseek_Harness\.dsh",
+    [string]$InstallDir = "D:\Apps\AI\Deepseek_Harness\DSH Desktop",
     [switch]$SkipPnpm
 )
 

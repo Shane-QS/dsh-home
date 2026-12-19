@@ -28,10 +28,6 @@
 
 ```
 D:\
-├─ Deepseek_Harness\        ★ DSH 全套
-│   ├─ DSH Desktop\         宿主
-│   ├─ .dsh\               DSH_HOME（配置+会话）
-│   └─ workspace\default-workspace\
 ├─ Apps\                    ★ 所有软件（每个类目里放一个中文 txt 当标签）
 │   ├─ Dev\                 开发.txt
 │   │   ├─ nodejs\          Node.js
@@ -40,6 +36,10 @@ D:\
 │   │   ├─ npm-global\      npm 全局（claude / codex）
 │   │   └─ PyCharm\         （可选）
 │   ├─ AI\                  AI.txt
+│   │   ├─ Deepseek_Harness\   ★ DSH 全套
+│   │   │   ├─ DSH Desktop\    宿主
+│   │   │   ├─ .dsh\           DSH_HOME（配置+会话）
+│   │   │   └─ workspace\default-workspace\
 │   │   ├─ Antigravity\     （搬回D盘.cmd 的目标）
 │   │   └─ Trae\
 │   ├─ Daily\               日常.txt
@@ -85,7 +85,7 @@ D:\
 ### 1. 装 DSH Desktop 2.0.17
 
 - 跑 `D:\dsh-home\release\DSH-Desktop-2.0.17-x64-Setup.exe`
-- 安装目录选：`D:\Deepseek_Harness\DSH Desktop`
+- 安装目录选：`D:\Apps\AI\Deepseek_Harness\DSH Desktop`
 - 装完后**先别启动**，做下一步。
 
 ### 2. 建目录 + 把 DSH_HOME 放 D 盘
@@ -94,12 +94,12 @@ DSH 默认用 `C:\Users\<你>\.dsh`。我们把它放 D 盘、再用目录链接
 
 ```powershell
 # 1) 建真正的 DSH_HOME
-New-Item -ItemType Directory -Force D:\Deepseek_Harness\.dsh | Out-Null
-New-Item -ItemType Directory -Force D:\Deepseek_Harness\workspace\default-workspace | Out-Null
+New-Item -ItemType Directory -Force D:\Apps\AI\Deepseek_Harness\.dsh | Out-Null
+New-Item -ItemType Directory -Force D:\Apps\AI\Deepseek_Harness\workspace\default-workspace | Out-Null
 
 # 2) 如果 C 盘已经有 .dsh（第一次启动过），先挪走/删掉，再建链接
 #    （在没有启动过 DSH 的情况下，%USERPROFILE%\.dsh 应该不存在）
-cmd /c mklink /J "%USERPROFILE%\.dsh" "D:\Deepseek_Harness\.dsh"
+cmd /c mklink /J "%USERPROFILE%\.dsh" "D:\Apps\AI\Deepseek_Harness\.dsh"
 ```
 
 ### 3. 恢复 profile —— 直接跑 `setup.ps1` 最省事
@@ -116,25 +116,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\dsh-home\setup.ps1
 
 ```powershell
 # 把配置拷进 desktop profile
-$p = "D:\Deepseek_Harness\.dsh\profiles\desktop"
+$p = "D:\Apps\AI\Deepseek_Harness\.dsh\profiles\desktop"
 New-Item -ItemType Directory -Force $p | Out-Null
 Copy-Item D:\dsh-home\profile\* $p -Force
 
 # 用 DSH 自带的 pnpm 装依赖（按锁文件，一字节不差）
 cd $p
-node "D:\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm\bin\pnpm.cjs" install --frozen-lockfile
+node "D:\Apps\AI\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm\bin\pnpm.cjs" install --frozen-lockfile
 ```
 
-> 如果 `D:\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm` 不存在，找 `pnpm.cjs` 在哪，或者先 `npm i -g pnpm`。
+> 如果 `D:\Apps\AI\Deepseek_Harness\DSH Desktop\resources\app\node_modules\pnpm` 不存在，找 `pnpm.cjs` 在哪，或者先 `npm i -g pnpm`。
 
 > ⚠️ 插件必须放在 `<DSH_HOME>\profiles\plugins\`（因为 profile 的 package.json 里写的是 `link:../plugins/xxx`）。`setup.ps1` 会自动做：拷 plugins → 解压 dsh-purge zip → pnpm install。
 
 ### 4. 其余 DSH 配置
 
 ```powershell
-Copy-Item D:\dsh-home\agent-presets\redteam "D:\Deepseek_Harness\.dsh\.agent-presets\redteam" -Recurse -Force
-Copy-Item D:\dsh-home\skills\* "D:\Deepseek_Harness\.dsh\skills\" -Recurse -Force
-Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
+Copy-Item D:\dsh-home\agent-presets\redteam "D:\Apps\AI\Deepseek_Harness\.dsh\.agent-presets\redteam" -Recurse -Force
+Copy-Item D:\dsh-home\skills\* "D:\Apps\AI\Deepseek_Harness\.dsh\skills\" -Recurse -Force
+Copy-Item D:\dsh-home\AGENTS.md "D:\Apps\AI\Deepseek_Harness\.dsh\AGENTS.md" -Force
 ```
 
 ### 5. 装系统工具（没装的）
@@ -154,7 +154,7 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 | **微信** | 官网，装到 `D:\Apps\Daily\WeChat` |
 
 ### 6. 登录（**要人做**）
-> 第一次打开 DSH Desktop 后：选/加工作区 `D:\Deepseek_Harness\workspace\default-workspace`；模型账号（DeepSeek API key 等）要自己登录/填 —— 这些是私有的，不在仓库里。
+> 第一次打开 DSH Desktop 后：选/加工作区 `D:\Apps\AI\Deepseek_Harness\workspace\default-workspace`；模型账号（DeepSeek API key 等）要自己登录/填 —— 这些是私有的，不在仓库里。
 
 
 - Claude Code：首次 `claude` 登录
@@ -188,7 +188,7 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 **所以：装之前先加白名单（管理员 PowerShell）——先加，再解压！**
 
 ```powershell
-Add-MpPreference -ExclusionPath "D:\Deepseek_Harness"
+Add-MpPreference -ExclusionPath "D:\Apps\AI\Deepseek_Harness"
 Add-MpPreference -ExclusionPath "D:\dsh-home"
 ```
 
