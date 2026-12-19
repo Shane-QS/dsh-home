@@ -24,7 +24,7 @@
 
 ---
 
-## D 盘布局（新电脑统一这样放）
+## D 盘布局（新电脑统一这样放 —— 文件夹全英文，中文标签用 txt）
 
 ```
 D:\
@@ -32,17 +32,29 @@ D:\
 │   ├─ DSH Desktop\         宿主
 │   ├─ .dsh\               DSH_HOME（配置+会话）
 │   └─ workspace\default-workspace\
-├─ Software\               ★ 其它软件
-│   ├─ nodejs\             Node.js
-│   ├─ Python\             Python
-│   ├─ Git\                Git
-│   ├─ 7-Zip\              7-Zip
-│   ├─ npm-global\         npm 全局（claude、codex 装这）
-│   ├─ v2rayN\             梯子（从桌面挪过来）
-│   └─ Trae\               Trae
-├─ Antigravity\            Antigravity（搬回D盘脚本固定这个路径）
+├─ Apps\                    ★ 所有软件（每个类目里放一个中文 txt 当标签）
+│   ├─ Dev\                 开发.txt
+│   │   ├─ nodejs\          Node.js
+│   │   ├─ Python\
+│   │   ├─ Git\
+│   │   ├─ npm-global\      npm 全局（claude / codex）
+│   │   └─ PyCharm\         （可选）
+│   ├─ AI\                  AI.txt
+│   │   ├─ Antigravity\     （搬回D盘.cmd 的目标）
+│   │   └─ Trae\
+│   ├─ Daily\               日常.txt
+│   │   └─ WeChat\
+│   ├─ Network\             网络.txt
+│   │   └─ v2rayN\
+│   └─ Tools\               工具.txt
+│       └─ 7-Zip\
 └─ dsh-home\               仓库（装完可删）
 ```
+
+> 文件夹名**全英文**（中文路径容易被工具/环境变量搞坏）。
+> 中文用途写在**文件名是中文的 txt** 里（放在对应英文文件夹下）：
+> `Dev\开发.txt`（开发类软件）、`AI\AI.txt`、`Daily\日常.txt`、`Network\网络.txt`、`Tools\工具.txt`。
+> 例：`Dev\开发.txt` 内容写 `开发类：Node.js、Python、Git、npm-global、PyCharm`。
 
 ## 版本（钉死，别乱换）
 
@@ -129,16 +141,17 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 
 | 装什么 | 怎么装 |
 |---|---|
-| **Node.js**（LTS） | 官网 nodejs.org 下 .msi，装到 `D:\Software\nodejs`。装完 `node -v`。**必须** |
-| **Python** | python.org 安装包，装到 `D:\Software\Python`，勾 "Add to PATH" |
-| **Git** | git-scm.com，装到 `D:\Software\Git` |
-| **7-Zip** | 7-zip.org，装到 `D:\Software\7-Zip` |
-| **Claude Code** | 先 `npm config set prefix D:\Software\npm-global`，把 `D:\Software\npm-global` 加进 PATH；然后 `npm i -g @anthropic-ai/claude-code`（最新版） |
+| **Node.js**（LTS） | 官网 nodejs.org 下 .msi，装到 `D:\Apps\Dev\nodejs`。装完 `node -v`。**必须** |
+| **Python** | python.org 安装包，装到 `D:\Apps\Dev\Python`，勾 "Add to PATH" |
+| **Git** | git-scm.com，装到 `D:\Apps\Dev\Git` |
+| **7-Zip** | 7-zip.org，装到 `D:\Apps\Tools\7-Zip` |
+| **Claude Code** | 先 `npm config set prefix D:\Apps\Dev\npm-global`，把 `D:\Apps\Dev\npm-global` 加进 PATH；然后 `npm i -g @anthropic-ai/claude-code`（最新版） |
 | **Codex** | `npm i -g @openai/codex`（同上，装到 npm-global）+ 桌面端（官网） |
-| **Antigravity** 桌面端 | 官网安装包 → 装完解压 `antigravity-zh.zip` → 跑 `Antigravity更新后搬回D盘.cmd`（搬到 `D:\Antigravity`）→ 用 `启动Antigravity走代理.cmd` 启动 |
+| **Antigravity** 桌面端 | 官网安装包 → 装完解压 `antigravity-zh.zip` → 跑 `Antigravity更新后搬回D盘.cmd`（搬到 `D:\Apps\AI\Antigravity`）→ 用 `启动Antigravity走代理.cmd` 启动 |
 | **Antigravity CLI** | 官方安装方式（见 antigravity.google） |
-| **Trae** | 官网，装到 `D:\Software\Trae` |
-| **微信** | 官网（默认位置即可） |
+| **v2rayN** | 解压到 `D:\Apps\Network\v2rayN`（微信那份 zip 解开到桌面后挪过去） |
+| **Trae** | 官网，装到 `D:\Apps\AI\Trae` |
+| **微信** | 官网，装到 `D:\Apps\Daily\WeChat` |
 
 ### 6. 登录（**要人做**）
 > 第一次打开 DSH Desktop 后：选/加工作区 `D:\Deepseek_Harness\workspace\default-workspace`；模型账号（DeepSeek API key 等）要自己登录/填 —— 这些是私有的，不在仓库里。

@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 title Antigravity 更新后搬回 D 盘
 
 set "SRC=%LOCALAPPDATA%\Programs\antigravity"
-set "DST=D:\Antigravity"
+set "DST=D:\Apps\AI\Antigravity"
 set "PACK=D:\Tools\ag-zh\pkg\antigravity汉化包"
 
 echo ============================================
@@ -79,7 +79,7 @@ if errorlevel 1 (
 
 rem ---- 5. 修正注册表安装位置 ----
 echo [4/4] 更新注册表安装位置...
-powershell -NoProfile -Command "$k=Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Antigravity*' }; if($k){ Set-ItemProperty -Path $k.PSPath -Name InstallLocation -Value 'D:\Antigravity' }" >nul 2>&1
+powershell -NoProfile -Command "$k=Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Antigravity*' }; if($k){ Set-ItemProperty -Path $k.PSPath -Name InstallLocation -Value 'D:\Apps\AI\Antigravity' }" >nul 2>&1
 echo        完成。
 
 :hanhua
