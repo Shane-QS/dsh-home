@@ -27,14 +27,17 @@
 ## D 盘布局（新电脑统一这样放）
 
 ```
-D:├─ Deepseek_Harness\        ★ DSH 全套
+D:\
+├─ Deepseek_Harness\        ★ DSH 全套
 │   ├─ DSH Desktop\         宿主
 │   ├─ .dsh\               DSH_HOME（配置+会话）
-│   └─ workspace\default-workspace├─ Software\               ★ 其它软件
+│   └─ workspace\default-workspace\
+├─ Software\               ★ 其它软件
 │   ├─ nodejs\             Node.js
 │   ├─ Python\             Python
 │   ├─ Git\                Git
-│   ├─ 7-Zip│   ├─ npm-global\         npm 全局（claude、codex 装这）
+│   ├─ 7-Zip\              7-Zip
+│   ├─ npm-global\         npm 全局（claude、codex 装这）
 │   ├─ v2rayN\             梯子（从桌面挪过来）
 │   └─ Trae\               Trae
 ├─ Antigravity\            Antigravity（搬回D盘脚本固定这个路径）
@@ -122,21 +125,16 @@ Copy-Item D:\dsh-home\AGENTS.md "D:\Deepseek_Harness\.dsh\AGENTS.md" -Force
 
 | 装什么 | 怎么装 |
 |---|---|
-| **Node.js**（LTS） | 官网 nodejs.org 下 .msi，装到 `D:\Software
-odejs`。装完 `node -v`。**必须** |
+| **Node.js**（LTS） | 官网 nodejs.org 下 .msi，装到 `D:\Software\nodejs`。装完 `node -v`。**必须** |
 | **Python** | python.org 安装包，装到 `D:\Software\Python`，勾 "Add to PATH" |
 | **Git** | git-scm.com，装到 `D:\Software\Git` |
-| **7-Zip** | 7-zip.org，装到 `D:\Software-Zip` |
-| **Claude Code** | 先 `npm config set prefix D:\Software
-pm-global`，再把 `D:\Software
-pm-global` 加进 PATH；然后 `npm i -g @anthropic-ai/claude-code`（最新版） |
+| **7-Zip** | 7-zip.org，装到 `D:\Software\7-Zip` |
+| **Claude Code** | 先 `npm config set prefix D:\Software\npm-global`，把 `D:\Software\npm-global` 加进 PATH；然后 `npm i -g @anthropic-ai/claude-code`（最新版） |
 | **Codex** | `npm i -g @openai/codex`（同上，装到 npm-global）+ 桌面端（官网） |
 | **Antigravity** 桌面端 | 官网安装包 → 装完解压 `antigravity-zh.zip` → 跑 `Antigravity更新后搬回D盘.cmd`（搬到 `D:\Antigravity`）→ 用 `启动Antigravity走代理.cmd` 启动 |
 | **Antigravity CLI** | 官方安装方式（见 antigravity.google） |
 | **Trae** | 官网，装到 `D:\Software\Trae` |
 | **微信** | 官网（默认位置即可） |
-
-可选：Typora、PyCharm（社区版）。
 
 ### 6. 登录（**要人做**）
 
